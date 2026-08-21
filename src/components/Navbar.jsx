@@ -16,8 +16,11 @@ const sectionToNav = {
   feedback: 'contact',
 }
 
+const desktopQuery = '(min-width: 1200px)'
+
 export default function Navbar() {
   const [active, setActive] = useState('home')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const elements = Object.keys(sectionToNav)
@@ -40,18 +43,64 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const media = window.matchMedia(desktopQuery)
+
+    function onViewport(event) {
+      if (event.matches) setMenuOpen(false)
+    }
+
+    media.addEventListener('change', onViewport)
+    return () => media.removeEventListener('change', onViewport)
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    function onKey(event) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
+  function closeMenu() {
+    setMenuOpen(false)
+  }
+
   return (
     <nav className="navbar">
-      <a className="navbar-brand" href="#home">
+      <a className="navbar-brand" href="#home" onClick={closeMenu}>
         {name}
       </a>
-      <ul className="navbar-links">
+      <button
+        className="navbar-toggle"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="navbar-menu"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span className="visually-hidden">
+          {menuOpen ? 'Close menu' : 'Open menu'}
+        </span>
+        <span className="navbar-toggle-bars" aria-hidden="true" />
+      </button>
+      <ul
+        id="navbar-menu"
+        className={menuOpen ? 'navbar-links is-open' : 'navbar-links'}
+      >
         {navItems.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
               className={active === item.id ? 'is-active' : undefined}
               aria-current={active === item.id ? 'page' : undefined}
+              onClick={closeMenu}
             >
               {item.label}
             </a>

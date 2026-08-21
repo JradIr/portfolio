@@ -24,6 +24,74 @@ main {
   border-bottom: 1px solid color-mix(in srgb, var(--text-h) 6%, transparent);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.navbar-toggle {
+  display: none;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--space-48);
+  height: var(--space-48);
+  padding: 0;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--space-8);
+  background: var(--accent-bg);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.navbar-toggle-bars,
+.navbar-toggle-bars::before,
+.navbar-toggle-bars::after {
+  display: block;
+  width: var(--space-16);
+  height: 2px;
+  margin: 0 auto;
+  background: currentColor;
+  border-radius: 999px;
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.navbar-toggle-bars::before,
+.navbar-toggle-bars::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  margin-left: calc(var(--space-16) / -2);
+}
+
+.navbar-toggle-bars::before {
+  transform: translateY(calc(var(--space-8) * -0.75));
+}
+
+.navbar-toggle-bars::after {
+  transform: translateY(calc(var(--space-8) * 0.75));
+}
+
+.navbar-toggle[aria-expanded='true'] .navbar-toggle-bars {
+  background: transparent;
+}
+
+.navbar-toggle[aria-expanded='true'] .navbar-toggle-bars::before {
+  transform: rotate(45deg);
+}
+
+.navbar-toggle[aria-expanded='true'] .navbar-toggle-bars::after {
+  transform: rotate(-45deg);
+}
+
 a,
 button,
 .project-card {
@@ -91,6 +159,55 @@ button,
 .navbar-links a:focus-visible::after,
 .navbar-links a.is-active::after {
   transform: scaleX(1);
+}
+
+@media (max-width: 1199px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .navbar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar-links {
+    display: none;
+    flex: none;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: var(--space-8);
+  }
+
+  .navbar-links.is-open {
+    display: flex;
+  }
+
+  .navbar-links a {
+    width: 100%;
+    min-height: var(--space-48);
+    padding: var(--space-12) 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navbar-links a::after {
+    bottom: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-toggle {
+    display: none;
+  }
+
+  .navbar-links.is-open {
+    display: flex;
+  }
 }
 
 .hero {
