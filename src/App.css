@@ -2,6 +2,7 @@ main {
   position: relative;
   z-index: 1;
   width: 100%;
+  min-width: 0;
 }
 
 .navbar {
@@ -12,11 +13,12 @@ main {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-12) var(--space-24);
+  gap: var(--space-8) var(--space-16);
   width: 100%;
   min-width: 0;
-  min-height: var(--nav-h);
-  padding: var(--space-16) var(--pad);
+  min-height: var(--space-48);
+  padding: max(var(--space-12), env(safe-area-inset-top, 0px)) var(--safe-right)
+    var(--space-12) var(--safe-left);
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid color-mix(in srgb, var(--text-h) 6%, transparent);
@@ -35,10 +37,12 @@ button,
 
 .navbar-brand {
   min-width: 0;
+  max-width: 100%;
   color: var(--text-h);
   text-decoration: none;
   font-size: var(--text-h3);
   font-weight: 650;
+  overflow-wrap: anywhere;
 }
 
 .navbar-links {
@@ -46,7 +50,7 @@ button,
   flex-wrap: wrap;
   flex: 1 1 12rem;
   justify-content: flex-end;
-  gap: var(--space-8) var(--space-16);
+  gap: var(--space-4) var(--space-16);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -54,6 +58,9 @@ button,
 
 .navbar-links a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-48);
   color: var(--text);
   text-decoration: none;
   font-size: var(--text-body);
@@ -89,31 +96,38 @@ button,
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100svh - var(--nav-h));
+  padding-block: var(--section-space);
+  text-align: left;
+  scroll-margin-top: var(--nav-h);
+}
+
+.hero-layout {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   align-items: center;
-  gap: var(--space-48);
+  gap: var(--space-32) var(--space-48);
   width: 100%;
   max-width: var(--max);
   min-width: 0;
-  min-height: calc(100svh - var(--nav-h));
   margin: 0 auto;
-  padding: var(--section-space) var(--pad);
-  text-align: left;
-  scroll-margin-top: var(--nav-h);
+  padding-inline: var(--safe-left) var(--safe-right);
 }
 
 .hero-check {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 0;
   z-index: 0;
-  width: 100vw;
+  width: 100%;
   height: min(28rem, 70%);
   color: var(--accent);
   opacity: 0.22;
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
 }
 
 .hero-copy,
@@ -133,6 +147,7 @@ button,
 .hero-still {
   min-width: 0;
   width: min(100%, 22rem);
+  max-height: min(32rem, 70svh);
   overflow: hidden;
   aspect-ratio: 4 / 5;
   border-radius: var(--space-12);
@@ -159,6 +174,7 @@ button,
 
 .hero h1 {
   max-width: none;
+  overflow-wrap: anywhere;
 }
 
 .hero-pitch {
@@ -172,15 +188,16 @@ button,
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: var(--space-12);
-  width: min(100%, 36rem);
+  width: 100%;
 }
 
 .hero-actions a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
   min-height: var(--space-48);
-  padding: var(--space-12) var(--space-24);
+  padding: var(--space-12) var(--space-16);
   border-radius: 999px;
   text-decoration: none;
   font-size: var(--text-body);
@@ -188,6 +205,7 @@ button,
   color: var(--text-h);
   background: var(--accent-bg);
   border: 2px solid var(--accent-border);
+  touch-action: manipulation;
 }
 
 .hero-actions a:first-child {
@@ -196,9 +214,16 @@ button,
   border-color: var(--accent);
 }
 
-.hero-actions a:hover,
-.hero-actions a:focus-visible {
-  transform: translateY(-4px);
+@media (hover: hover) {
+  .hero-actions a:hover,
+  .hero-actions a:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: translateY(-4px);
+  }
 }
 
 .hero-actions a:first-child:hover,
@@ -242,8 +267,10 @@ button,
 .section {
   width: 100%;
   max-width: var(--max);
+  min-width: 0;
   margin: 0 auto;
-  padding: var(--section-space) var(--pad);
+  padding: var(--section-space) var(--safe-right) var(--section-space)
+    var(--safe-left);
   text-align: left;
   scroll-margin-top: var(--nav-h);
 }
@@ -303,7 +330,8 @@ button,
 
 .about-bio p {
   margin: 0 0 var(--space-16);
-  max-width: 60ch;
+  max-width: min(60ch, 100%);
+  overflow-wrap: anywhere;
 }
 
 .about-bio p:last-child {
@@ -342,16 +370,16 @@ button,
 
 .project-card {
   min-width: 0;
-  padding: var(--space-24);
+  padding: min(var(--space-24), max(var(--space-16), 5vw));
   border: 1px solid var(--border);
   border-radius: var(--space-12);
   background: var(--bg-elevated);
   box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
 }
 
 .project-card:hover,
 .project-card:focus-within {
-  transform: translateY(-4px);
   border-color: var(--accent-border);
   background: color-mix(in srgb, var(--bg-elevated) 82%, #f4efe6);
   box-shadow: var(--shadow);
@@ -502,6 +530,7 @@ button,
   font-size: var(--text-body);
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .feedback-form button:hover:not(:disabled),
@@ -534,8 +563,10 @@ button,
 .footer {
   width: 100%;
   max-width: var(--max);
+  min-width: 0;
   margin: 0 auto;
-  padding: var(--space-80) var(--pad) var(--space-48);
+  padding: var(--space-80) var(--safe-right)
+    max(var(--space-48), env(safe-area-inset-bottom, 0px)) var(--safe-left);
   border-top: 1px solid color-mix(in srgb, var(--text-h) 6%, transparent);
   font-size: var(--text-small);
   color: color-mix(in srgb, var(--text) 78%, transparent);
@@ -593,8 +624,8 @@ button,
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
-  min-height: var(--space-32);
-  padding: var(--space-4) var(--space-12);
+  min-height: var(--space-48);
+  padding: var(--space-8) var(--space-12);
   border: 1px solid color-mix(in srgb, var(--text-h) 8%, transparent);
   border-radius: 999px;
   background: transparent;
@@ -625,4 +656,14 @@ button,
   gap: var(--space-12);
   padding-top: var(--space-24);
   border-top: 1px solid color-mix(in srgb, var(--text-h) 6%, transparent);
+}
+
+@media (max-height: 540px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-still {
+    max-height: min(20rem, 56svh);
+  }
 }

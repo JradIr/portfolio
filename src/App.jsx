@@ -6,10 +6,12 @@ import Contact from './components/Contact'
 import Feedback from './components/Feedback'
 import Footer from './components/Footer'
 import useScrollReveal from './useScrollReveal'
+import useSmoothScroll from './useSmoothScroll'
 import './App.css'
 
 function App() {
   useScrollReveal()
+  useSmoothScroll()
 
   return (
     <main>

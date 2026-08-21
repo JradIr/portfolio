@@ -32,8 +32,10 @@
 
   --max: 1080px;
   --pad: min(var(--space-48), max(var(--space-16), 4vw));
-  --section-space: var(--space-80);
+  --section-space: min(var(--space-80), max(var(--space-48), 10vw));
   --nav-h: var(--space-80);
+  --safe-left: max(var(--pad), env(safe-area-inset-left, 0px));
+  --safe-right: max(var(--pad), env(safe-area-inset-right, 0px));
 
   font: var(--text-body) / 1.5 var(--sans);
   letter-spacing: 0.01em;
@@ -54,8 +56,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + var(--space-8));
   scrollbar-width: thin;
   scrollbar-color: var(--accent-border) var(--bg);
+}
+
+html.lenis {
+  scroll-behavior: auto;
 }
 
 ::-webkit-scrollbar {
@@ -88,8 +95,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
-  overflow-x: hidden;
+  max-width: 100%;
   font-family: var(--sans);
   font-size: var(--text-body);
   background-color: var(--bg);
@@ -105,6 +111,12 @@ body {
       transparent 50%
     );
   background-attachment: fixed;
+}
+
+@media (hover: none) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 body::before {
@@ -136,15 +148,20 @@ h2 {
 }
 
 h1 {
-  font-size: var(--text-h1);
+  font-size: min(var(--text-h1), max(var(--text-h2), 12vw));
   line-height: 1.1;
   margin: 0 0 var(--space-16);
 }
 
 h2 {
-  font-size: var(--text-h2);
+  font-size: min(var(--text-h2), max(var(--text-h3), 8vw));
   line-height: 1.2;
   margin: 0 0 var(--space-8);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }
 
 h3 {

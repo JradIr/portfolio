@@ -59,16 +59,18 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <HeroCheck />
-      <div className="hero-still">
-        <img src="/profile.jpg" alt={name} width="640" height="800" />
-      </div>
-      <div className="hero-copy">
-        <p className="hero-kicker">Hi, I’m</p>
-        <h1>{shortName}</h1>
-        <p className="hero-pitch">{pitch}</p>
-        <div className="hero-actions">
-          <a href="#projects">View projects</a>
-          <a href="#contact">Contact</a>
+      <div className="hero-layout">
+        <div className="hero-still">
+          <img src="/profile.jpg" alt={name} width="640" height="800" />
+        </div>
+        <div className="hero-copy">
+          <p className="hero-kicker">Hi, I’m</p>
+          <h1>{shortName}</h1>
+          <p className="hero-pitch">{pitch}</p>
+          <div className="hero-actions">
+            <a href="#projects">View projects</a>
+            <a href="#contact">Contact</a>
+          </div>
         </div>
       </div>
     </section>
