@@ -61,7 +61,7 @@ export default function Hero() {
       <HeroCheck />
       <div className="hero-layout">
         <div className="hero-still">
-          <img src="/profile.jpg" alt={name} width="640" height="800" />
+          <img src="/generated image.jpg" alt={name} width="640" height="800" />
         </div>
         <div className="hero-copy">
           <p className="hero-kicker">Hi, I’m</p>
