@@ -10,12 +10,16 @@ export default function Projects() {
       <p className="section-lead">School and personal work I’m building with.</p>
       <ul className="project-list">
         {projects.map((project) => (
-          <li key={project.title} className="project-card">
+          <li key={project.slug} className="project-card">
             {project.image ? (
               <div className="project-thumb">
                 <img src={project.image} alt={`${project.title} interface`} />
               </div>
-            ) : null}
+            ) : (
+              <div className="project-thumb is-soon" aria-hidden="true">
+                Coming soon
+              </div>
+            )}
             <h3>{project.title}</h3>
             <p>{project.description}</p>
             <ul className="project-tags">
@@ -24,11 +28,7 @@ export default function Projects() {
               ))}
             </ul>
             <div className="project-links">
-              {project.liveUrl ? (
-                <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                  Live
-                </a>
-              ) : null}
+              <a href={`/projects/${project.slug}`}>View more</a>
               {project.githubUrl ? (
                 <a href={project.githubUrl} target="_blank" rel="noreferrer">
                   GitHub

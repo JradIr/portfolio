@@ -34,11 +34,11 @@ function LinkedInIcon() {
 }
 
 const pageLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
-  { href: '#feedback', label: 'Feedback' },
+  { href: '/#home', label: 'Home' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+  { href: '/#feedback', label: 'Feedback' },
 ]
 
 export default function Footer() {
@@ -46,7 +46,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-grid">
         <div className="footer-brand">
-          <a className="footer-name" href="#home">
+          <a className="footer-name" href="/#home">
             {name}
           </a>
           <p>{pitch}</p>
@@ -94,7 +94,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {name}
         </p>
-        <a href="#home">Back to top</a>
+        <a href="/#home">Back to top</a>
       </div>
     </footer>
   )

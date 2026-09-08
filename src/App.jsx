@@ -5,22 +5,45 @@ import About from './components/About'
 import Contact from './components/Contact'
 import Feedback from './components/Feedback'
 import Footer from './components/Footer'
+import ProjectPage from './components/ProjectPage'
 import useScrollReveal from './useScrollReveal'
 import useSmoothScroll from './useSmoothScroll'
+import usePath from './usePath'
+import { useEffect } from 'react'
 import './App.css'
 
-function App() {
+function Home() {
   useScrollReveal()
-  useSmoothScroll()
+
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '')
+    if (!id) return undefined
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start' })
+    }, 50)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   return (
-    <main>
-      <Navbar />
+    <>
       <Hero />
       <Projects />
       <About />
       <Contact />
       <Feedback />
+    </>
+  )
+}
+
+function App() {
+  useSmoothScroll()
+  const path = usePath()
+  const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+
+  return (
+    <main>
+      <Navbar />
+      {slug ? <ProjectPage slug={slug} /> : <Home />}
       <Footer />
     </main>
   )

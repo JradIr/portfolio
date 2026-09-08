@@ -61,15 +61,20 @@ export default function Hero() {
       <HeroCheck />
       <div className="hero-layout">
         <div className="hero-still">
-          <img src="/generated image.jpg" alt={name} width="640" height="800" />
+          <img
+            src="/generated-image.png"
+            alt={name}
+            width="640"
+            height="800"
+          />
         </div>
         <div className="hero-copy">
           <p className="hero-kicker">Hi, I’m</p>
           <h1>{shortName}</h1>
           <p className="hero-pitch">{pitch}</p>
           <div className="hero-actions">
-            <a href="#projects">View projects</a>
-            <a href="#contact">Contact</a>
+            <a href="/#projects">View projects</a>
+            <a href="/#contact">Contact</a>
           </div>
         </div>
       </div>

@@ -1,8 +1,5 @@
 import barnabasImg from '../assets/projects/barnabas-dashboard.png'
 import bookingImg from '../assets/projects/clinic-booking.png'
-import clinicAiImg from '../assets/projects/clinic-ai-admin.png'
-import inventoryImg from '../assets/projects/inventory-winforms.png'
-import capstoneImg from '../assets/projects/capstone-login.png'
 
 export const name = 'Raven De La Rosa'
 export const pitch =
@@ -13,48 +10,36 @@ export const linkedinUrl = 'https://www.linkedin.com/in/raven-de-la-rosa-b500502
 
 export const projects = [
   {
-    title: 'Barnabas Dental Clinic',
+    slug: 'barnabas',
+    title: 'Barnabas Dental Clinic System',
     description:
       'Fullstack clinic system with patient booking, staff and admin dashboards, appointments, billing, and reports.',
     tags: ['React', 'Django', 'Vite', 'Tailwind'],
     image: barnabasImg,
     liveUrl: '',
     githubUrl: 'https://github.com/JradIr/barnabas',
+    comingSoon: false,
   },
   {
-    title: 'Dental Clinic Booking',
+    slug: 'counsel-booking',
+    title: 'Counsel Booking System',
     description:
-      'Front-end booking page for Barnabas Dental Clinic: pick a service, reserve an appointment, and open a simple admin view.',
+      'Booking flow to pick a service, reserve a slot, and open a simple admin view for upcoming appointments.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: bookingImg,
     liveUrl: '',
     githubUrl: 'https://github.com/JradIr/dental-clinic',
+    comingSoon: false,
   },
   {
-    title: 'Clinic App (Gemini Practice)',
+    slug: 'community',
+    title: 'Community System',
     description:
-      'User and admin clinic app with appointments, payments, a waiting list, and AI suggestions for staff.',
-    tags: ['React', 'Django', 'Gemini'],
-    image: clinicAiImg,
+      'A community platform I plan to build next — members, posts, and shared spaces. Details coming soon.',
+    tags: ['Planned'],
+    image: null,
     liveUrl: '',
-    githubUrl: 'https://github.com/JradIr/gemini-practice',
-  },
-  {
-    title: 'Inventory Management',
-    description:
-      'Group 2 desktop app for adding and removing products and suppliers. Built as a C# Windows Forms school project.',
-    tags: ['C#', 'WinForms'],
-    image: inventoryImg,
-    liveUrl: '',
-    githubUrl: 'https://github.com/JradIr/inventory-management',
-  },
-  {
-    title: 'Capstone Files',
-    description:
-      'Capstone fullstack app with a React front end, Django API, and JWT login for protected routes.',
-    tags: ['React', 'Django', 'JWT'],
-    image: capstoneImg,
-    liveUrl: '',
-    githubUrl: 'https://github.com/JradIr/CapstoneFiles',
+    githubUrl: '',
+    comingSoon: true,
   },
 ]

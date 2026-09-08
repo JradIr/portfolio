@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { name } from '../data/projects'
+import usePath from '../usePath'
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -38,8 +39,10 @@ function LogoMark() {
 export default function Navbar() {
   const [active, setActive] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
+  const path = usePath()
 
   useEffect(() => {
+    if (path.startsWith('/projects/')) return undefined
     const elements = Object.keys(sectionToNav)
       .map((id) => document.getElementById(id))
       .filter(Boolean)
@@ -58,7 +61,7 @@ export default function Navbar() {
 
     elements.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [path])
 
   useEffect(() => {
     const media = window.matchMedia(desktopQuery)
@@ -94,7 +97,7 @@ export default function Navbar() {
     <nav className={menuOpen ? 'navbar is-menu-open' : 'navbar'}>
       <a
         className="navbar-brand"
-        href="#home"
+        href="/#home"
         aria-label={name}
         onClick={closeMenu}
       >
@@ -121,7 +124,7 @@ export default function Navbar() {
           {navItems.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
                 className={active === item.id ? 'is-active' : undefined}
                 aria-current={active === item.id ? 'page' : undefined}
                 onClick={closeMenu}
