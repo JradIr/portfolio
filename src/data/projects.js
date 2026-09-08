@@ -16,8 +16,8 @@ export const projects = [
       'Fullstack clinic system with patient booking, staff and admin dashboards, appointments, billing, and reports.',
     tags: ['React', 'Django', 'Vite', 'Tailwind'],
     image: barnabasImg,
-    liveUrl: '',
-    githubUrl: 'https://github.com/JradIr/barnabas',
+    liveUrl: 'https://dental-clinic-delarosa.vercel.app',
+    githubUrl: 'https://github.com/JradIr/dental-clinic-delarosa',
     comingSoon: false,
   },
   {
@@ -27,8 +27,8 @@ export const projects = [
       'Booking flow to pick a service, reserve a slot, and open a simple admin view for upcoming appointments.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     image: bookingImg,
-    liveUrl: '',
-    githubUrl: 'https://github.com/JradIr/dental-clinic',
+    liveUrl: 'https://mama-s.vercel.app',
+    githubUrl: 'https://github.com/JradIr/mama-s',
     comingSoon: false,
   },
   {

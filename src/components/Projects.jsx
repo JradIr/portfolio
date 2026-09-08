@@ -29,6 +29,11 @@ export default function Projects() {
             </ul>
             <div className="project-links">
               <a href={`/projects/${project.slug}`}>View more</a>
+              {project.liveUrl ? (
+                <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                  Live
+                </a>
+              ) : null}
               {project.githubUrl ? (
                 <a href={project.githubUrl} target="_blank" rel="noreferrer">
                   GitHub
