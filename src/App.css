@@ -507,6 +507,17 @@ button,
   max-width: min(60ch, 100%);
 }
 
+.section-lead a {
+  color: var(--accent-text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.section-lead a:hover,
+.section-lead a:focus-visible {
+  text-decoration: underline;
+}
+
 .section p {
   max-width: min(60ch, 100%);
   margin: 0 0 var(--space-16);

@@ -2,18 +2,18 @@ import { name } from '../data/projects'
 
 const skills = [
   'React',
-  'Django',
   'JavaScript',
   'HTML / CSS',
+  'Vite',
+  'Django',
   'Python',
   'C#',
-  'Vite',
   'JWT',
   'PostgreSQL',
   'Supabase',
   'Aiven',
-  'Render',
   'Vercel',
+  'Render',
 ]
 
 export default function About() {
@@ -26,19 +26,20 @@ export default function About() {
       <div className="about-grid">
         <div className="about-bio">
           <p>
-            I’m {name}, a student who builds web apps and desktop tools for
-            school and personal projects.
+            I’m {name}, a student fullstack developer looking for a junior
+            frontend or fullstack role.
           </p>
           <p>
-            A lot of my work is fullstack — React on the front, Django on the
-            back. I’ve spent the most time on clinic systems: booking, staff
-            dashboards, appointments, and billing.
+            I build production web apps with React on the front and Django on
+            the back. Most of my time has gone into clinic systems: booking,
+            staff dashboards, appointments, and billing — including work that is
+            live on Vercel.
           </p>
           <p>
-            I’ve also shipped a C# inventory app and a JWT-protected capstone.
-            I’m familiar with PostgreSQL, Supabase, and Aiven for databases, and
-            I deploy on Render and Vercel. I want to keep finishing small
-            projects and get better at frontend and APIs.
+            I use PostgreSQL, Supabase, and Aiven for data, and I deploy on
+            Vercel and Render. I also shipped a C# inventory app and a
+            JWT-protected capstone. I want to keep shipping and get stronger at
+            frontend, APIs, and clear UI.
           </p>
         </div>
         <ul className="about-skills">

@@ -69,7 +69,7 @@ export default function Hero() {
           />
         </div>
         <div className="hero-copy">
-          <p className="hero-kicker">Hi, I’m</p>
+          <p className="hero-kicker">Available for work</p>
           <h1>{shortName}</h1>
           <p className="hero-pitch">{pitch}</p>
           <div className="hero-actions">

@@ -32,9 +32,9 @@ export default function ProjectPage({ slug }) {
       ) : (
         <div className="project-page-still is-soon">Coming soon</div>
       )}
-      <p className="section-lead">{project.description}</p>
+      <p className="section-lead">{project.summary || project.description}</p>
       {project.comingSoon ? (
-        <p>This one is still on the list. I’ll add the build here when it’s ready.</p>
+        <p>This project is not live yet. I’ll publish it here when it is.</p>
       ) : null}
       <ul className="project-tags">
         {project.tags.map((tag) => (
@@ -43,12 +43,12 @@ export default function ProjectPage({ slug }) {
       </ul>
       <div className="project-links">
         {project.liveUrl ? (
-          <a href={project.liveUrl} target="_blank" rel="noreferrer">
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
             Live
           </a>
         ) : null}
         {project.githubUrl ? (
-          <a href={project.githubUrl} target="_blank" rel="noreferrer">
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
         ) : null}

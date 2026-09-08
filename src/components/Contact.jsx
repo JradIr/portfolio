@@ -7,13 +7,16 @@ export default function Contact() {
         <p className="section-label">03 — Contact</p>
         <h2>Contact</h2>
       </header>
-      <p className="section-lead">The fastest way to reach me is email, GitHub, or LinkedIn.</p>
+      <p className="section-lead">
+        For roles or freelance work, email is best:{' '}
+        <a href={`mailto:${email}`}>{email}</a>
+      </p>
       <div className="hero-actions contact-actions">
         <a href={`mailto:${email}`}>Email</a>
-        <a href={githubUrl} target="_blank" rel="noreferrer">
+        <a href={githubUrl} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
-        <a href={linkedinUrl} target="_blank" rel="noreferrer">
+        <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
       </div>

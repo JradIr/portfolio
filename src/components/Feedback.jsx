@@ -69,7 +69,7 @@ export default function Feedback() {
     if (Object.keys(nextErrors).length) return
 
     setStatus('sending')
-    const subject = encodeURIComponent('Portfolio feedback')
+    const subject = encodeURIComponent('Role / project — Raven De La Rosa')
     const body = encodeURIComponent(
       `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`,
     )
@@ -87,11 +87,11 @@ export default function Feedback() {
   return (
     <section id="feedback" className="section">
       <header className="section-header">
-        <p className="section-label">04 — Feedback</p>
-        <h2>Feedback</h2>
+        <p className="section-label">04 — Message</p>
+        <h2>Message</h2>
       </header>
       <p className="section-lead">
-        Send a note about the site or a project. It opens your email app.
+        Hiring, a project, or a question — send a note. It opens your email app.
       </p>
       {status === 'success' ? (
         <div className="feedback-success" role="status">
@@ -175,7 +175,7 @@ export default function Feedback() {
             )}
           </label>
           <button type="submit" disabled={!canSubmit}>
-            {status === 'sending' ? 'Sending…' : 'Send feedback'}
+            {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
         </form>
       )}

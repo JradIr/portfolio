@@ -38,7 +38,7 @@ const pageLinks = [
   { href: '/#projects', label: 'Projects' },
   { href: '/#about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
-  { href: '/#feedback', label: 'Feedback' },
+  { href: '/#feedback', label: 'Message' },
 ]
 
 export default function Footer() {
@@ -67,7 +67,7 @@ export default function Footer() {
           <p className="footer-heading">Connect</p>
           <ul className="footer-social">
             <li>
-              <a href={githubUrl} target="_blank" rel="noreferrer">
+              <a href={githubUrl} target="_blank" rel="noopener noreferrer">
                 <GitHubIcon />
                 <span>GitHub</span>
               </a>
@@ -80,7 +80,7 @@ export default function Footer() {
             </li>
             {linkedinUrl ? (
               <li>
-                <a href={linkedinUrl} target="_blank" rel="noreferrer">
+                <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
                   <LinkedInIcon />
                   <span>LinkedIn</span>
                 </a>

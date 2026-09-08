@@ -10,6 +10,7 @@ import useScrollReveal from './useScrollReveal'
 import useSmoothScroll from './useSmoothScroll'
 import usePath from './usePath'
 import { useEffect } from 'react'
+import { projects } from './data/projects'
 import './App.css'
 
 function Home() {
@@ -39,6 +40,15 @@ function App() {
   useSmoothScroll()
   const path = usePath()
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+
+  useEffect(() => {
+    const project = slug
+      ? projects.find((item) => item.slug === slug)
+      : null
+    document.title = project
+      ? `${project.title} | Raven De La Rosa`
+      : 'Raven De La Rosa | Fullstack Developer'
+  }, [slug])
 
   return (
     <main>
