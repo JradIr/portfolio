@@ -261,6 +261,18 @@ button,
   .navbar-links a::after {
     bottom: 0;
   }
+
+  .hero-still {
+    width: min(16rem, 70vw);
+    max-height: none;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    justify-self: start;
+  }
+
+  .hero-still img {
+    object-position: center 20%;
+  }
 }
 
 @media (min-width: 1200px) {
@@ -887,7 +899,9 @@ button,
   .hero {
     min-height: 0;
   }
+}
 
+@media (max-height: 540px) and (min-width: 1200px) {
   .hero-still {
     max-height: min(20rem, 56svh);
   }
