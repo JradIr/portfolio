@@ -9,6 +9,11 @@ const skills = [
   'C#',
   'Vite',
   'JWT',
+  'PostgreSQL',
+  'Supabase',
+  'Aiven',
+  'Render',
+  'Vercel',
 ]
 
 export default function About() {
@@ -31,8 +36,9 @@ export default function About() {
           </p>
           <p>
             I’ve also shipped a C# inventory app and a JWT-protected capstone.
-            I want to keep finishing small projects and get better at frontend
-            and APIs.
+            I’m familiar with PostgreSQL, Supabase, and Aiven for databases, and
+            I deploy on Render and Vercel. I want to keep finishing small
+            projects and get better at frontend and APIs.
           </p>
         </div>
         <ul className="about-skills">
