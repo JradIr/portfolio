@@ -28,20 +28,20 @@ export default function About() {
       <div className="about-grid">
         <div className="about-bio">
           <p>
-            I’m {name}, a student fullstack developer looking for a junior
-            frontend or fullstack role.
+            {name} — student fullstack developer, open to junior frontend or
+            fullstack roles.
           </p>
           <p>
-            I build production web apps with React, Next.js, and Django. That
-            includes clinic systems — booking, staff dashboards, appointments,
-            and billing — and Forge, a gym tracker with a weekly plan and set
-            logging, all live on Vercel.
+            Production web apps in React, Next.js, and Django: clinic systems
+            for booking, staff dashboards, appointments, and billing, plus
+            Forge, a gym tracker with a weekly plan and set logging. All live
+            on Vercel.
           </p>
           <p>
-            I use PostgreSQL, Supabase, and Aiven for data, and I deploy on
-            Vercel and Render. I also shipped a C# inventory app and a
-            JWT-protected capstone. I want to keep shipping and get stronger at
-            frontend, APIs, and clear UI.
+            Data on PostgreSQL, Supabase, and Aiven. Deploys on Vercel and
+            Render. Additional work includes a C# inventory app and a
+            JWT-protected capstone. Current focus: frontend, APIs, and clear
+            UI.
           </p>
         </div>
         <ul className="about-skills">

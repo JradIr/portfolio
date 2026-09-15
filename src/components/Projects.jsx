@@ -7,7 +7,7 @@ export default function Projects() {
         <p className="section-label">01 — Projects</p>
         <h2>Projects</h2>
       </header>
-      <p className="section-lead">Shipped work you can open, click through, and read on GitHub.</p>
+      <p className="section-lead">Shipped work with live demos and source on GitHub.</p>
       <ul className="project-list">
         {projects
           .filter((project) => !project.comingSoon)

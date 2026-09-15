@@ -12,7 +12,7 @@ export const projects = [
     description:
       'Fullstack clinic app: patient booking, staff and admin dashboards, appointments, billing, and reports.',
     summary:
-      'I designed and built a clinic system covering the front desk and admin side — booking, appointments, billing, and reports. The UI is React and Vite; the API is Django. It is live on Vercel, with the code on GitHub.',
+      'Clinic system covering the front desk and admin side — booking, appointments, billing, and reports. React and Vite on the UI; Django for the API. Live on Vercel, with source on GitHub.',
     tags: ['React', 'Django', 'Vite', 'Tailwind', 'Vercel'],
     image: '/barnabasscreenshot.png',
     liveUrl: 'https://dental-clinic-delarosa.vercel.app',
@@ -23,9 +23,9 @@ export const projects = [
     slug: 'forge',
     title: 'Forge Workout Tracker',
     description:
-      'Gym tracker with a weekly plan and a set table for today — log lifts, last weights, and PRs from your phone.',
+      'Gym tracker with a weekly plan and a set table for today — log lifts, last weights, and PRs from a phone.',
     summary:
-      'I built Forge so a training week is visible at a glance and today’s session is a set table, not a long form. You pick a split, edit the lifts, then log sets or mark the day done. Last weights prefill the next session; PRs and bodyweight live on Progress. The app is Next.js, React, and TypeScript, with Supabase auth and Postgres. It is live on Vercel.',
+      'Forge makes a training week visible at a glance and turns today’s session into a set table, not a long form. Pick a split, edit the lifts, then log sets or mark the day done. Last weights prefill the next session; PRs and bodyweight live on Progress. Next.js, React, and TypeScript, with Supabase auth and Postgres. Live on Vercel.',
     tags: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Vercel'],
     image: '/trackerscreenshot.png',
     liveUrl: 'https://forgedtrack.vercel.app',
@@ -38,7 +38,7 @@ export const projects = [
     description:
       'Counseling appointment site: pick a service, book a slot, and review upcoming visits in a simple admin view.',
     summary:
-      'I built a focused booking flow for counseling appointments. Visitors choose a service and reserve a time; staff can see upcoming slots. It is HTML, CSS, and JavaScript, deployed on Vercel.',
+      'Focused booking flow for counseling appointments. Visitors choose a service and reserve a time; staff can see upcoming slots. HTML, CSS, and JavaScript, deployed on Vercel.',
     tags: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
     image: '/counselscreenshot.png',
     liveUrl: 'https://mama-s.vercel.app',

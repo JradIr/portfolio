@@ -91,11 +91,11 @@ export default function Feedback() {
         <h2>Message</h2>
       </header>
       <p className="section-lead">
-        Hiring, a project, or a question — send a note. It opens your email app.
+        Hiring, a project, or a question — send a note. Opens the default email app.
       </p>
       {status === 'success' ? (
         <div className="feedback-success" role="status">
-          <p>Thanks — your email app should open with the note.</p>
+          <p>Thanks — the default email app should open with the note.</p>
           <button type="button" onClick={handleReset}>
             Send another
           </button>

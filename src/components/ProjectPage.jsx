@@ -34,7 +34,7 @@ export default function ProjectPage({ slug }) {
       )}
       <p className="section-lead">{project.summary || project.description}</p>
       {project.comingSoon ? (
-        <p>This project is not live yet. I’ll publish it here when it is.</p>
+        <p>This project is not live yet. It will be published here when it is ready.</p>
       ) : null}
       <ul className="project-tags">
         {project.tags.map((tag) => (
