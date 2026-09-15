@@ -1,8 +1,10 @@
 import { email, githubUrl, linkedinUrl } from '../data/projects'
+import CheckBand from './CheckBand'
 
 export default function Contact() {
   return (
-    <section id="contact" className="section">
+    <section id="contact" className="section has-check">
+      <CheckBand id="contact-check" variant="contact" />
       <header className="section-header">
         <p className="section-label">03 — Contact</p>
         <h2>Contact</h2>

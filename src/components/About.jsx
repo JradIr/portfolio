@@ -1,4 +1,5 @@
 import { name } from '../data/projects'
+import CheckBand from './CheckBand'
 
 const skills = [
   'React',
@@ -20,7 +21,8 @@ const skills = [
 
 export default function About() {
   return (
-    <section id="about" className="section">
+    <section id="about" className="section has-check">
+      <CheckBand id="about-check" variant="about" />
       <header className="section-header">
         <p className="section-label">02 — About</p>
         <h2>About</h2>

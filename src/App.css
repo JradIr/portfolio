@@ -312,16 +312,37 @@ button,
   padding-inline: var(--safe-left) var(--safe-right);
 }
 
-.hero-check {
+.check-band {
   position: absolute;
+  z-index: 0;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.check-band--hero {
   top: 50%;
   left: 0;
-  z-index: 0;
   width: 100%;
   height: min(28rem, 70%);
-  color: var(--accent);
   opacity: 0.22;
-  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.check-band--about {
+  top: 48%;
+  left: 0;
+  width: 100%;
+  height: min(26rem, 72%);
+  opacity: 0.2;
+  transform: translateY(-50%);
+}
+
+.check-band--contact {
+  top: 52%;
+  left: 0;
+  width: 100%;
+  height: min(24rem, 70%);
+  opacity: 0.18;
   transform: translateY(-50%);
 }
 
@@ -468,6 +489,23 @@ button,
     var(--safe-left);
   text-align: left;
   scroll-margin-top: var(--nav-h);
+}
+
+.section.has-check {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.section.has-check > *:not(.check-band) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--safe-left) var(--safe-right);
 }
 
 .section.will-reveal {
