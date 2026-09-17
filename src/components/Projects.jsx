@@ -17,6 +17,28 @@ export default function Projects() {
               <div className="project-thumb">
                 <img src={project.image} alt={`${project.title} interface`} />
               </div>
+            ) : project.thumb === 'calculator' ? (
+              <div className="project-thumb is-calc" aria-hidden="true">
+                <div className="calc-preview">
+                  <span className="calc-preview-screen">128 × 4</span>
+                  <span>7</span>
+                  <span>8</span>
+                  <span>9</span>
+                  <span>÷</span>
+                  <span>4</span>
+                  <span>5</span>
+                  <span>6</span>
+                  <span>×</span>
+                  <span>1</span>
+                  <span>2</span>
+                  <span>3</span>
+                  <span>−</span>
+                  <span>0</span>
+                  <span>.</span>
+                  <span>=</span>
+                  <span>+</span>
+                </div>
+              </div>
             ) : (
               <div className="project-thumb is-soon" aria-hidden="true">
                 Coming soon
@@ -30,7 +52,13 @@ export default function Projects() {
               ))}
             </ul>
             <div className="project-links">
-              <a href={`/projects/${project.slug}`}>View more</a>
+              {project.appUrl ? (
+                <a className="project-cta" href={project.appUrl}>
+                  {project.appLabel || 'Open'}
+                </a>
+              ) : (
+                <a href={`/projects/${project.slug}`}>View more</a>
+              )}
               {project.liveUrl ? (
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                   Live

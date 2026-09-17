@@ -54,8 +54,10 @@ export default function useSmoothScroll() {
       if (url.origin !== window.location.origin) return
 
       const isProjectPage = url.pathname.startsWith('/projects/')
+      const isCalculator =
+        url.pathname === '/calculator' || url.pathname === '/calculator/'
       const isHome = url.pathname === '/' || url.pathname === ''
-      if (!isProjectPage && !isHome) return
+      if (!isProjectPage && !isCalculator && !isHome) return
       if (!url.hash && !isProjectPage && url.pathname === window.location.pathname) {
         return
       }

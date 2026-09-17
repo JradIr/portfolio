@@ -45,4 +45,17 @@ export const projects = [
     githubUrl: 'https://github.com/JradIr/mama-s',
     comingSoon: false,
   },
+  {
+    slug: 'calculator',
+    title: 'Calculator',
+    description:
+      'Simple in-browser calculator for add, subtract, multiply, and divide — open it on this site.',
+    summary:
+      'A compact calculator built in React: digits, decimals, four operations, and keyboard input. Runs as a page on this portfolio.',
+    tags: ['React', 'JavaScript', 'Vite'],
+    thumb: 'calculator',
+    appUrl: '/calculator',
+    appLabel: 'Open calculator',
+    comingSoon: false,
+  },
 ]

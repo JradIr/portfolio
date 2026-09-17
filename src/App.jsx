@@ -6,6 +6,7 @@ import Contact from './components/Contact'
 import Feedback from './components/Feedback'
 import Footer from './components/Footer'
 import ProjectPage from './components/ProjectPage'
+import Calculator from './components/Calculator'
 import useScrollReveal from './useScrollReveal'
 import useSmoothScroll from './useSmoothScroll'
 import usePath from './usePath'
@@ -40,20 +41,31 @@ function App() {
   useSmoothScroll()
   const path = usePath()
   const slug = path.match(/^\/projects\/([^/]+)\/?$/)?.[1]
+  const isCalculator = path === '/calculator' || path === '/calculator/'
 
   useEffect(() => {
+    if (isCalculator) {
+      document.title = 'Calculator | Raven De La Rosa'
+      return
+    }
     const project = slug
       ? projects.find((item) => item.slug === slug)
       : null
     document.title = project
       ? `${project.title} | Raven De La Rosa`
       : 'Raven De La Rosa | Fullstack Developer'
-  }, [slug])
+  }, [slug, isCalculator])
 
   return (
     <main>
       <Navbar />
-      {slug ? <ProjectPage slug={slug} /> : <Home />}
+      {isCalculator ? (
+        <Calculator />
+      ) : slug ? (
+        <ProjectPage slug={slug} />
+      ) : (
+        <Home />
+      )}
       <Footer />
     </main>
   )

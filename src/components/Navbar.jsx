@@ -42,7 +42,9 @@ export default function Navbar() {
   const path = usePath()
 
   useEffect(() => {
-    if (path.startsWith('/projects/')) return undefined
+    if (path.startsWith('/projects/') || path.startsWith('/calculator')) {
+      return undefined
+    }
     const elements = Object.keys(sectionToNav)
       .map((id) => document.getElementById(id))
       .filter(Boolean)

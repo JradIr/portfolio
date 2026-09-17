@@ -436,6 +436,11 @@ button,
     transform: translateY(-4px);
   }
 
+  .project-links a.project-cta:hover,
+  .project-links a.project-cta:focus-visible {
+    transform: translateY(-4px);
+  }
+
   .project-card:hover,
   .project-card:focus-within {
     transform: translateY(-4px);
@@ -745,6 +750,141 @@ button,
 .project-links a:hover,
 .project-links a:focus-visible {
   text-decoration: underline;
+}
+
+.project-links a.project-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--space-48);
+  padding: 0 var(--space-16);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  border: 2px solid var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-links a.project-cta:hover,
+.project-links a.project-cta:focus-visible {
+  text-decoration: none;
+}
+
+.project-thumb.is-calc {
+  display: grid;
+  place-items: center;
+  padding: var(--space-16);
+}
+
+.calc-preview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: min(100%, 14rem);
+  color: var(--text-h);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-align: center;
+}
+
+.calc-preview span {
+  min-height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+}
+
+.calc-preview-screen {
+  grid-column: 1 / -1;
+  justify-items: end;
+  padding-inline: var(--space-8);
+  background: var(--bg) !important;
+  color: var(--accent);
+  font-family: var(--heading);
+  font-size: var(--text-body);
+  letter-spacing: 0.04em;
+}
+
+.calculator-page .calculator {
+  width: min(22rem, 100%);
+  margin: 0 0 var(--space-48);
+  padding: var(--space-16);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--space-12);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+.calculator-display {
+  display: block;
+  width: 100%;
+  min-height: var(--space-80);
+  margin: 0 0 var(--space-16);
+  padding: var(--space-16);
+  border-radius: var(--space-8);
+  background: var(--bg);
+  color: var(--text-h);
+  font-family: var(--heading);
+  font-size: min(var(--text-h2), max(var(--text-h3), 8vw));
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.calculator-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.calculator-key {
+  min-width: 0;
+  min-height: var(--space-48);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--space-8);
+  background: color-mix(in srgb, var(--bg) 55%, var(--bg-elevated));
+  color: var(--text-h);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.calculator-key.is-wide {
+  grid-column: span 2;
+}
+
+.calculator-key.is-op,
+.calculator-key.is-clear {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.calculator-key.is-equals {
+  grid-row: span 2;
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .calculator-key:hover,
+  .calculator-key:focus-visible {
+    border-color: var(--accent-border);
+    background: color-mix(in srgb, var(--accent-bg) 70%, var(--bg-elevated));
+  }
+
+  .calculator-key.is-equals:hover,
+  .calculator-key.is-equals:focus-visible {
+    background: var(--accent);
+    color: var(--bg);
+  }
 }
 
 .contact-actions {
