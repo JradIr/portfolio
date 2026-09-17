@@ -10,9 +10,9 @@ export const projects = [
     slug: 'barnabas',
     title: 'Barnabas Dental Clinic System',
     description:
-      'Fullstack clinic app: patient booking, staff and admin dashboards, appointments, billing, and reports.',
+      'Capstone group project. Fullstack work on a clinic app: patient booking, staff and admin dashboards, appointments, billing, and reports.',
     summary:
-      'Clinic system covering the front desk and admin side — booking, appointments, billing, and reports. React and Vite on the UI; Django for the API. Live on Vercel, with source on GitHub.',
+      'Built with a capstone team, not as a solo project. Fullstack contribution covers the front desk and admin side — booking, appointments, billing, and reports. React and Vite on the UI; Django for the API. Live on Vercel, with source on GitHub.',
     tags: ['React', 'Django', 'Vite', 'Tailwind', 'Vercel'],
     image: '/barnabasscreenshot.png',
     liveUrl: 'https://dental-clinic-delarosa.vercel.app',
