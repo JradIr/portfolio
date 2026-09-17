@@ -39,6 +39,23 @@ export default function Projects() {
                   <span>+</span>
                 </div>
               </div>
+            ) : project.thumb === 'snake' ? (
+              <div className="project-thumb is-snake" aria-hidden="true">
+                <div className="snake-preview">
+                  {Array.from({ length: 48 }, (_, index) => {
+                    const snake = new Set([18, 19, 20, 21, 29])
+                    const food = 37
+                    const kind = snake.has(index)
+                      ? index === 29
+                        ? 'is-head'
+                        : 'is-body'
+                      : index === food
+                        ? 'is-food'
+                        : ''
+                    return <span key={index} className={kind} />
+                  })}
+                </div>
+              </div>
             ) : (
               <div className="project-thumb is-soon" aria-hidden="true">
                 Coming soon

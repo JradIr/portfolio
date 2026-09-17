@@ -58,4 +58,17 @@ export const projects = [
     appLabel: 'Open calculator',
     comingSoon: false,
   },
+  {
+    slug: 'snake',
+    title: 'Snake',
+    description:
+      'Classic snake in the browser — eat, grow, and avoid the walls. Play it on this site.',
+    summary:
+      'A small Snake game in React: arrow keys, WASD, swipe, and an on-screen pad. Score and best score stay in the browser. Runs as a page on this portfolio.',
+    tags: ['React', 'JavaScript', 'Vite'],
+    thumb: 'snake',
+    appUrl: '/snake',
+    appLabel: 'Play',
+    comingSoon: false,
+  },
 ]

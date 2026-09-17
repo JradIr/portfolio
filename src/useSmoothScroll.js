@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { goTo } from './usePath'
+import { isMiniAppPath } from './miniApps'
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -54,10 +55,9 @@ export default function useSmoothScroll() {
       if (url.origin !== window.location.origin) return
 
       const isProjectPage = url.pathname.startsWith('/projects/')
-      const isCalculator =
-        url.pathname === '/calculator' || url.pathname === '/calculator/'
+      const isMiniApp = isMiniAppPath(url.pathname)
       const isHome = url.pathname === '/' || url.pathname === ''
-      if (!isProjectPage && !isCalculator && !isHome) return
+      if (!isProjectPage && !isMiniApp && !isHome) return
       if (!url.hash && !isProjectPage && url.pathname === window.location.pathname) {
         return
       }

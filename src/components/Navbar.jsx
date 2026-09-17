@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { name } from '../data/projects'
 import usePath from '../usePath'
+import { isMiniAppPath } from '../miniApps'
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -42,7 +43,7 @@ export default function Navbar() {
   const path = usePath()
 
   useEffect(() => {
-    if (path.startsWith('/projects/') || path.startsWith('/calculator')) {
+    if (path.startsWith('/projects/') || isMiniAppPath(path)) {
       return undefined
     }
     const elements = Object.keys(sectionToNav)
