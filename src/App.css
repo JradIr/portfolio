@@ -919,6 +919,14 @@ button,
   background: var(--accent);
 }
 
+.snake-page {
+  min-width: 0;
+}
+
+.snake-page .section-lead {
+  margin-bottom: var(--space-24);
+}
+
 .snake-meta {
   display: flex;
   flex-wrap: wrap;
@@ -934,13 +942,16 @@ button,
 .snake-stage {
   position: relative;
   width: min(28rem, 100%);
+  max-width: 100%;
   margin: 0 0 var(--space-24);
+  touch-action: none;
 }
 
 .snake-canvas {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1;
   border: 1px solid var(--accent-border);
   border-radius: var(--space-12);
   background: var(--bg);
@@ -1012,6 +1023,44 @@ button,
   background: var(--accent-bg);
   color: var(--text-h);
   border-color: var(--accent-border);
+}
+
+@media (max-width: 1199px) {
+  .snake-page {
+    padding-block: var(--space-24);
+  }
+
+  .snake-page h1 {
+    margin-bottom: var(--space-8);
+  }
+
+  .snake-page .section-lead {
+    margin-bottom: var(--space-16);
+  }
+
+  .snake-stage {
+    width: min(100%, calc(100svh - 20rem));
+    margin-inline: auto;
+  }
+
+  .snake-pad {
+    grid-template-columns: repeat(3, 3.5rem);
+    grid-template-rows: repeat(2, 3.5rem);
+    margin-inline: auto;
+    margin-bottom: var(--space-32);
+  }
+
+  .snake-pad button,
+  .snake-overlay button {
+    min-height: 3.5rem;
+    min-width: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .snake-stage {
+    width: min(100%, calc(100svh - 18rem));
+  }
 }
 
 @media (hover: hover) {

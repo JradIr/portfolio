@@ -42,6 +42,20 @@ function opposite(a, b) {
   return a.x === -b.x && a.y === -b.y
 }
 
+function asDir(value) {
+  if (
+    value &&
+    typeof value === 'object' &&
+    Number.isFinite(value.x) &&
+    Number.isFinite(value.y) &&
+    Math.abs(value.x) <= 1 &&
+    Math.abs(value.y) <= 1
+  ) {
+    return { x: value.x, y: value.y }
+  }
+  return { ...START_DIR }
+}
+
 function readHigh() {
   const raw = Number(window.localStorage.getItem(HIGH_KEY))
   return Number.isFinite(raw) && raw > 0 ? raw : 0
@@ -59,8 +73,9 @@ export default function Snake() {
     status: 'ready',
   })
 
-  function resetGame(initialDir = START_DIR) {
-    const dir = opposite(initialDir, START_DIR) ? { ...START_DIR } : { ...initialDir }
+  function resetGame(initialDir) {
+    const wanted = asDir(initialDir)
+    const dir = opposite(wanted, START_DIR) ? { ...START_DIR } : wanted
     const snake = START_SNAKE.map((part) => ({ ...part }))
     gameRef.current = {
       snake,
@@ -176,62 +191,77 @@ export default function Snake() {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
-    const cell = canvas.width / SIZE
-    const styles = getComputedStyle(document.documentElement)
-    const bg = styles.getPropertyValue('--bg').trim() || '#0a0b10'
-    const accent = styles.getPropertyValue('--accent').trim() || '#e8b86d'
-    const head = styles.getPropertyValue('--text-h').trim() || '#f4efe6'
-    const gap = 1.5
+    if (!ctx) return
 
-    ctx.fillStyle = bg
-    ctx.fillRect(0, 0, canvas.width, canvas.height)
+    function draw() {
+      const cssSize = canvas.clientWidth || 480
+      const dpr = window.devicePixelRatio || 1
+      const pixels = Math.max(1, Math.round(cssSize * dpr))
+      if (canvas.width !== pixels || canvas.height !== pixels) {
+        canvas.width = pixels
+        canvas.height = pixels
+      }
 
-    ctx.fillStyle = accent
-    ctx.beginPath()
-    ctx.arc(
-      view.food.x * cell + cell / 2,
-      view.food.y * cell + cell / 2,
-      cell / 2.6,
-      0,
-      Math.PI * 2,
-    )
-    ctx.fill()
+      const cell = pixels / SIZE
+      const styles = getComputedStyle(document.documentElement)
+      const bg = styles.getPropertyValue('--bg').trim() || '#0a0b10'
+      const accent = styles.getPropertyValue('--accent').trim() || '#e8b86d'
+      const head = styles.getPropertyValue('--text-h').trim() || '#f4efe6'
+      const gap = Math.max(1, cell * 0.08)
 
-    view.snake.forEach((part, index) => {
-      ctx.fillStyle = index === 0 ? head : accent
-      ctx.fillRect(
-        part.x * cell + gap,
-        part.y * cell + gap,
-        cell - gap * 2,
-        cell - gap * 2,
+      ctx.fillStyle = bg
+      ctx.fillRect(0, 0, pixels, pixels)
+
+      ctx.fillStyle = accent
+      ctx.beginPath()
+      ctx.arc(
+        view.food.x * cell + cell / 2,
+        view.food.y * cell + cell / 2,
+        cell / 2.6,
+        0,
+        Math.PI * 2,
       )
-    })
+      ctx.fill()
+
+      view.snake.forEach((part, index) => {
+        ctx.fillStyle = index === 0 ? head : accent
+        ctx.fillRect(
+          part.x * cell + gap,
+          part.y * cell + gap,
+          cell - gap * 2,
+          cell - gap * 2,
+        )
+      })
+    }
+
+    draw()
+    const observer = new ResizeObserver(draw)
+    observer.observe(canvas)
+    return () => observer.disconnect()
   }, [view])
 
-  function onTouchStart(event) {
-    const touch = event.changedTouches[0]
-    if (!touch) return
-    touchRef.current = { x: touch.clientX, y: touch.clientY }
+  function onPointerDown(event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    touchRef.current = { x: event.clientX, y: event.clientY }
   }
 
-  function onTouchEnd(event) {
+  function onPointerUp(event) {
     const start = touchRef.current
-    const touch = event.changedTouches[0]
-    if (!start || !touch) return
-    const dx = touch.clientX - start.x
-    const dy = touch.clientY - start.y
+    touchRef.current = null
+    if (!start) return
+    const dx = event.clientX - start.x
+    const dy = event.clientY - start.y
     if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return
     const dir =
       Math.abs(dx) > Math.abs(dy)
         ? { x: dx > 0 ? 1 : -1, y: 0 }
         : { x: 0, y: dy > 0 ? 1 : -1 }
-    if (gameRef.current?.status !== 'playing') steer(dir)
-    else queueDir(dir)
+    steer(dir)
   }
 
   const overlay =
     view.status === 'ready'
-      ? 'Press Play or an arrow key'
+      ? 'Play, swipe, or use the pad'
       : view.status === 'over'
         ? 'Game over'
         : null
@@ -241,8 +271,8 @@ export default function Snake() {
       <p className="section-label">Project</p>
       <h1>Snake</h1>
       <p className="section-lead">
-        Eat the gold dots. Arrow keys or WASD on a keyboard; swipe or the pad
-        on a phone.
+        Eat the gold dots. Arrows or WASD on a keyboard; swipe the board or
+        use the pad on a phone.
       </p>
       <div className="snake-meta">
         <p>
@@ -258,13 +288,13 @@ export default function Snake() {
           className="snake-canvas"
           width="480"
           height="480"
-          onTouchStart={onTouchStart}
-          onTouchEnd={onTouchEnd}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
         />
         {overlay ? (
           <div className="snake-overlay">
             <p>{overlay}</p>
-            <button type="button" onClick={resetGame}>
+            <button type="button" onClick={() => resetGame()}>
               {view.status === 'over' ? 'Play again' : 'Play'}
             </button>
           </div>
